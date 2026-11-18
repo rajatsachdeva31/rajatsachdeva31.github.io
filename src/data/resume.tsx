@@ -218,6 +218,22 @@ export const DATA = {
   ],
   projects: [
     {
+      title: "NeatSave",
+      description:
+        "A free browser-based media-saving tool for supported public Instagram and YouTube links. NeatSave offers a simple link-to-download workflow for Reels, photos, videos, and Shorts, with dedicated tool pages and guides in English, Spanish, and Portuguese.",
+      href: "https://neatsave.com/",
+      dates: "Nov 2026 - Present",
+      technologies: ["Next.js", "TypeScript", "Cloudflare"],
+      image: "/neatsave.svg",
+      links: [
+        {
+          type: "Website",
+          href: "https://neatsave.com/",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+    },
+    {
       title: "CoPrep AI",
       description:
         "CoPrep AI is an AI-powered platform designed to help individuals prepare for job interviews through realistic, AI-driven mock interviews. It uses advanced speech-to-text, natural language understanding, and large language models to simulate real interview scenarios, provide instant feedback on responses, and help users improve their communication and presentation skills for better interview performance.",
