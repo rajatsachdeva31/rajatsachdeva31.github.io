@@ -63,7 +63,7 @@ export default async function Page() {
   const olderProjects = DATA.projects.filter((project) => !featuredNames.has(project.title));
 
   return (
-    <main className="flex min-h-[100dvh] flex-col gap-12 pb-20 sm:gap-16">
+    <main id="portfolio-home" className="flex min-h-[100dvh] flex-col gap-12 pb-20 sm:gap-16">
       <section id="hero" aria-labelledby="hero-heading" className="space-y-5">
         <div className="flex items-start justify-between gap-3 sm:gap-6">
           <div className="min-w-0 flex-1 space-y-3">
