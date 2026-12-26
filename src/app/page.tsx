@@ -21,18 +21,21 @@ const featuredProducts = [
     status: "Live",
     description: "An AI-powered interview preparation platform with realistic mock interviews and personalized feedback.",
     technologies: ["AI", "Next.js", "NestJS"],
+    imageWidth: 1200, imageHeight: 630,
   },
   {
     title: "NeatSave",
     status: "Live",
     description: "A fast, multilingual web tool for saving supported public media you have permission to download.",
     technologies: ["Next.js", "TypeScript", "Cloudflare"],
+    imageWidth: 1000, imageHeight: 600,
   },
   {
     title: "Solovio",
     status: "Pre-launch",
     description: "Instagram conversation automation designed to help creators connect with their audiences.",
     technologies: ["Next.js", "NestJS", "Automation"],
+    imageWidth: 1200, imageHeight: 675,
   },
 ] as const;
 
@@ -101,7 +104,7 @@ export default async function Page() {
                 <div className="grid gap-0 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
                   <div className="flex items-center justify-center overflow-hidden border-b bg-muted/50 sm:border-b-0 sm:border-r">
                     <Link href={project.href} className="block w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring" aria-label={`Visit ${project.title}`}>
-                      <Image src={project.image} alt={`${project.title} product preview`} width={500} height={300} className="aspect-[5/3] w-full object-contain sm:h-full" />
+                      <Image src={project.image} alt={`${project.title} brand banner`} width={featured.imageWidth} height={featured.imageHeight} className="aspect-[5/3] w-full object-contain sm:h-full" />
                     </Link>
                   </div>
                   <div className="flex min-w-0 flex-col gap-3 p-4">

@@ -250,7 +250,7 @@ export const DATA = {
         "Shadcn",
         "TailwindCSS",
       ],
-      image: "/coprepai.png",
+      image: "/product-banners/coprep-ai.webp",
       links: [
         {
           type: "Website",
@@ -331,7 +331,7 @@ export const DATA = {
         "WebSockets",
         "RabbitMQ",
       ],
-      image: "/solovio.png",
+      image: "/product-banners/solovio.webp",
       links: [
         {
           type: "Website",
