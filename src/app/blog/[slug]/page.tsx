@@ -2,6 +2,7 @@ import { getBlogPosts, getPost } from "@/data/blog";
 import { DATA } from "@/data/resume";
 import { formatDate } from "@/lib/utils";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import BlurFade from "@/components/magicui/blur-fade";
 
@@ -12,22 +13,21 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: any): Promise<Metadata | undefined> {
-  const post = await getPost(params.slug);
+}: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getPost(slug);
 
   const {
     title,
     publishedAt: publishedTime,
     summary: description,
-    image,
   } = post.metadata;
-  const ogImage = image
-    ? `${DATA.url}${image}`
-    : `${DATA.url}/og?title=${title}`;
+  const ogImage = `${DATA.url}/social-preview.png`;
 
   return {
     title,
     description,
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       title,
       description,
@@ -49,8 +49,8 @@ export async function generateMetadata({
   };
 }
 
-export default async function Blog({ params }: any) {
-  const { slug } = params;
+export default async function Blog({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
 
   const post = await getPost(slug);
 
@@ -73,13 +73,13 @@ export default async function Blog({ params }: any) {
             datePublished: post.metadata.publishedAt,
             dateModified: post.metadata.publishedAt,
             description: post.metadata.summary,
-            image: post.metadata.image
-              ? `${DATA.url}${post.metadata.image}`
-              : `${DATA.url}/og?title=${post.metadata.title}`,
+            image: `${DATA.url}/social-preview.png`,
             url: `${DATA.url}/blog/${post.slug}`,
+            mainEntityOfPage: `${DATA.url}/blog/${post.slug}`,
             author: {
               "@type": "Person",
               name: DATA.name,
+              url: DATA.url,
             },
           }),
         }}
@@ -102,6 +102,14 @@ export default async function Blog({ params }: any) {
           dangerouslySetInnerHTML={{ __html: post.source }}
         ></article>
       </BlurFade>
+      <nav aria-label="Related writing" className="mt-10 space-y-3 border-t pt-5">
+        <h2 className="text-xl font-bold">Related writing</h2>
+        <ul className="space-y-2 text-sm">
+          {(await getBlogPosts()).filter((other) => other.slug !== slug).sort((a,b) => b.metadata.publishedAt.localeCompare(a.metadata.publishedAt)).map((other) => (
+            <li key={other.slug}><Link className="underline" href={`/blog/${other.slug}`}>{other.metadata.title}</Link></li>
+          ))}
+        </ul>
+      </nav>
     </section>
   );
 }

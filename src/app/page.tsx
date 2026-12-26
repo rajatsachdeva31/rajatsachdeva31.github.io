@@ -9,6 +9,8 @@ import { DATA } from "@/data/resume";
 import Link from "next/link";
 import Markdown from "react-markdown";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 const BLUR_FADE_DELAY = 0.04;
 
 export default function Page() {
@@ -200,6 +202,15 @@ export default function Page() {
             </ul>
           </BlurFade>
         </div>
+      </section>
+      <section aria-labelledby="writing-heading" className="space-y-3">
+        <h2 id="writing-heading" className="text-xl font-bold">Writing</h2>
+        <ul className="space-y-2 text-sm">
+          <li><Link className="underline" href="/blog/why-i-built-coprep-ai">Why I Built CoPrep AI</Link></li>
+          <li><Link className="underline" href="/blog/what-500-applications-taught-me-about-the-canadian-job-market">What 500+ Applications Taught Me About the Canadian Job Market</Link></li>
+          <li><Link className="underline" href="/blog/the-hardest-part-of-building-multiple-products-isnt-writing-code">The Hardest Part of Building Multiple Products Isn’t Writing Code</Link></li>
+          <li><Link className="underline" href="/blog">All blog posts</Link></li>
+        </ul>
       </section>
       <section id="contact">
         <div className="grid items-center justify-center gap-4 px-4 text-center md:px-6 w-full pb-8">

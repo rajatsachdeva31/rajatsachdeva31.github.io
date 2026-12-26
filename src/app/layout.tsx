@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Inter as FontSans } from "next/font/google";
 import Script from "next/script";
+import AnalyticsEvents from "@/components/analytics-events";
 import "./globals.css";
 
 const fontSans = FontSans({
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/me.png",
+        url: "/social-preview.png",
         width: 1200,
         height: 630,
         alt: `${DATA.name}`,
@@ -86,6 +87,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="light">
           <TooltipProvider delayDuration={0}>
             {children}
+            <AnalyticsEvents />
             <Navbar />
           </TooltipProvider>
         </ThemeProvider>

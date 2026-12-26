@@ -7,6 +7,8 @@ import Image from "next/image";
 
 export const metadata = {
   title: "Blog",
+  alternates: { canonical: "/blog" },
+  openGraph: { title: "Blog | Rajat Sachdeva", description: "My thoughts on software development, life, and more.", url: "/blog", images: ["/social-preview.png"] },
   description: "My thoughts on software development, life, and more.",
 };
 
