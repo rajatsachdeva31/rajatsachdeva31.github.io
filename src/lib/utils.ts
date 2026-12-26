@@ -16,3 +16,8 @@ export function formatDate(date: string) {
     year: "numeric",
   });
 }
+
+export function readingTime(html: string) {
+  const words = html.replace(/<[^>]*>/g, " ").trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200));
+}
