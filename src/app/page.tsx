@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
 import { getBlogPosts } from "@/data/blog";
-import { cn, formatDate } from "@/lib/utils";
+import { cn, formatDate, readingTime } from "@/lib/utils";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -28,7 +28,7 @@ const featuredProducts = [
     status: "Live",
     description: "A fast, multilingual web tool for saving supported public media you have permission to download.",
     technologies: ["Next.js", "TypeScript", "Cloudflare"],
-    imageWidth: 1000, imageHeight: 600,
+    imageWidth: 1200, imageHeight: 630,
   },
   {
     title: "Solovio",
@@ -52,11 +52,6 @@ const featuredNames = new Set<string>(featuredProducts.map((item) => item.title)
 const sectionTitle = "text-2xl font-semibold tracking-tight";
 const disclosure = "flex cursor-pointer list-none items-center justify-between gap-3 rounded-md p-4 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden";
 const textLink = "inline-flex min-h-11 items-center gap-1 rounded-sm text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-
-function readingTime(html: string) {
-  const words = html.replace(/<[^>]*>/g, " ").trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.ceil(words / 200));
-}
 
 export default async function Page() {
   const posts = (await getBlogPosts()).sort((a,b) => b.metadata.publishedAt.localeCompare(a.metadata.publishedAt)).slice(0,3);
