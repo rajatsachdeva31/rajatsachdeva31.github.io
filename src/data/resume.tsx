@@ -224,7 +224,7 @@ export const DATA = {
       href: "https://neatsave.com/",
       dates: "Nov 2026 - Present",
       technologies: ["Next.js", "TypeScript", "Cloudflare"],
-      image: "/neatsave.svg",
+      image: "/product-banners/neatsave.webp",
       links: [
         {
           type: "Website",

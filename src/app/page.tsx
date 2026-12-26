@@ -28,7 +28,7 @@ const featuredProducts = [
     status: "Live",
     description: "A fast, multilingual web tool for saving supported public media you have permission to download.",
     technologies: ["Next.js", "TypeScript", "Cloudflare"],
-    imageWidth: 1000, imageHeight: 600,
+    imageWidth: 1200, imageHeight: 630,
   },
   {
     title: "Solovio",
