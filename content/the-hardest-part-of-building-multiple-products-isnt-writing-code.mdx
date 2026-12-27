@@ -1,100 +1,50 @@
 ---
-title: "The Hardest Part of Building Multiple Products Isn’t Writing Code"
+title: "The Hardest Part of Building Multiple Products Isn't Writing Code"
 publishedAt: "2026-09-17"
-summary: "Building CoPrep AI, Solovio, and ElevateGrad taught me that the hardest decisions are about focus, scope, and knowing when to pause an idea I still believe in."
+updatedAt: "2026-12-27"
+summary: "Why I paused ElevateGrad, what maintaining multiple products actually asks of a solo developer, and how I decide which projects deserve attention."
+related:
+  - how-i-build-and-grow-saas-products-while-working-full-time
+  - why-i-built-coprep-ai
+  - the-future-of-ai-apps-wont-be-one-model-doing-everything
 ---
 
-I love building things.
+I love building things. Give me a problem, a blank project and a few hours to experiment, and I'll probably lose track of time.
 
-Give me a problem, a blank project, and a few hours to experiment, and I will probably lose track of time. That part of being a developer still excites me.
+I paused ElevateGrad because I couldn't give a broad student-engagement product the time it needed while working on my other projects. It was a difficult decision, but it taught me more about building multiple products than adding another feature would have.
 
-But building a product is different from building a feature. And trying to build more than one product at a time has taught me something I did not expect:
+## Why I paused ElevateGrad
 
-> The hardest part is not always writing the code. It is deciding where my time should go.
+The idea behind ElevateGrad was to help students discover campus activities, connect with peers and find career opportunities. As someone who had moved to Canada for studies, that was a problem I cared about.
 
-Over the past couple of years, I have worked on [**CoPrep AI**](https://www.coprep.ai), an interview preparation platform; [**Solovio**](https://www.solovio.app/), a tool for automating Instagram conversations for creators; and [**ElevateGrad**](https://elevategrad.com/), a platform for student engagement and career opportunities.
+The challenge was the breadth of the platform. A student might come for events, but only return if there are enough useful events to discover. A community feature depends on people actually showing up. Each experience needs more than a working interface to be useful.
 
-They solve very different problems. I care about all three. But caring about an idea does not give me unlimited time to build it.
+As a solo developer, I could create the screens and APIs. I couldn't maintain all those experiences to the standard I wanted while also building [CoPrep AI](https://www.coprep.ai) and [Solovio](https://www.solovio.app/).
 
----
+I ended up pausing ElevateGrad. I still see value in the idea, but I would need to narrow the scope considerably if I returned to it.
 
-## Every Product Asks for More Than Code
+## The responsibilities that continue after development
 
-When I first think about a product, I usually imagine the experience I want someone to have.
+CoPrep AI helps candidates practice interviews. For that product, clarity and reliability matter because people are often preparing for a stressful moment. Solovio is designed around a creator's conversations: the automation should deliver what the creator intended. The two products require different decisions and different kinds of testing.
 
-For CoPrep AI, it is a job seeker feeling more prepared and less alone during an interview. For Solovio, it is a creator being able to respond to their audience and share the right link without doing everything manually. For ElevateGrad, it is a student finding a stronger connection to campus life and career opportunities.
+The work doesn't end when the feature is merged. There are changes to dependencies, support questions, bugs that appear in production and product decisions to revisit. Marketing each product also means understanding a different audience.
 
-Then I start building, and the full size of each problem becomes clearer.
+It's easy for me to switch repositories whenever I find a particularly interesting problem. The cost is having to recover the context of the previous task and potentially leaving more than one product unfinished.
 
-I have to decide what the first version should include. I have to think about the parts that need to work reliably, the confusing moments in the user experience, and what happens after someone starts depending on the product.
+## How I think about the cost of maintaining a product
 
-Writing code is part of that work. So are product decisions, testing, support, and figuring out what **not** to build yet.
+I use a few questions to make the decision less abstract.
 
----
+Who is the first person the product needs to help, and what single task would they accomplish? Does a simpler version solve enough of that task? Does it depend on integrations or other people that I cannot control? What ongoing work would I be taking on if the first version succeeds?
 
-## One Developer, Three Different Kinds of Responsibility
+For a community platform, the availability of useful content and members matters. For an automation product, maintaining reliable connections matters. For an interview product, the quality of the user's practice experience matters.
 
-The challenge is not just that these products have different features. They have different expectations.
+The question I often need to ask last is what else I will stop doing. A new idea can be worthwhile and still be a poor fit for the time I have available today.
 
-**CoPrep AI** is connected to an already stressful moment in someone's life. If a person is preparing for an interview, the experience needs to feel clear and supportive. More features are not automatically better if they make the product harder to use when someone is nervous.
+## What I'd do if I returned to a paused product
 
-**Solovio** is about conversations between creators and their audiences. Automating a reply or sending a useful link sounds simple until I think about all the small details that make an interaction feel helpful rather than mechanical. A creator needs to trust that the workflow does what they intended.
+I'd begin by choosing one particular group of students and a problem small enough to validate with them. I would look for evidence that the experience is useful before returning to a campus-wide platform.
 
-**ElevateGrad** was the broadest idea of the three. Connecting students with peers, campus activities, and career opportunities means thinking about several experiences at once. A useful platform needs more than a set of screens; it needs enough of those pieces to work together that students have a reason to come back.
+For now, keeping existing projects useful is a better way for me to spend that time. I wrote more about the weekly trade-offs of [building alongside a full-time job](https://rajatsachdeva.me/blog/how-i-build-and-grow-saas-products-while-working-full-time).
 
-Switching between these problems takes more than opening a different codebase. Each one requires a different mindset, a different set of priorities, and attention after the initial build.
-
----
-
-## Why I Paused ElevateGrad
-
-This is the part I want to be honest about.
-
-I had to **pause ElevateGrad** because it was hard to build as a solo developer.
-
-It was not a lack of belief in the idea. I still think students deserve a better way to connect with their campus communities and discover opportunities. But the version I wanted to create had a wide scope, and I could not give every part the time it needed while also working on other products.
-
-As a solo developer, I can build an interface, write an API, and solve technical problems. What I cannot do is make my time multiply. Every new piece of a product also becomes something to test, improve, and maintain.
-
-I kept asking myself whether adding one more feature would bring ElevateGrad closer to being genuinely useful. Eventually, I had to admit that the bigger issue was focus. I needed to narrow my commitments instead of treating every product as if it could be my main priority.
-
-Pausing it was disappointing. But continuing without enough time and attention would not have been fair to the idea either.
-
----
-
-## The Cost of Constantly Switching Context
-
-When I work on multiple products, there is always something worthwhile I could do next.
-
-I could improve an answer flow in CoPrep AI. I could refine an automation in Solovio. I could revisit how students find opportunities in ElevateGrad.
-
-The problem is that **"worthwhile" does not mean "right now."**
-
-Every time I switch, I have to remember the user's problem, the decisions I already made, and the next thing that actually matters. If I spread my attention across everything, I can stay busy all week without moving any one product far enough forward.
-
-That is a difficult lesson for someone who enjoys building. Starting is exciting. Choosing what to set aside is much harder.
-
----
-
-## What I Am Learning About Focus
-
-I am still figuring this out, but a few questions now help me make better decisions:
-
-- **Who is this for, and what problem am I solving first?** A broad vision is useful, but I need a smaller starting point.
-- **What would make this version genuinely useful?** Not every idea needs to become a feature before someone can benefit from the product.
-- **Can I maintain what I am about to ship?** A product does not stop needing attention once it is live.
-- **What am I choosing not to work on?** If I cannot answer that, I probably have not made a real priority decision.
-
-These questions do not make the trade-offs easy. They do make them more honest.
-
----
-
-## Final Thoughts
-
-Working on CoPrep AI, Solovio, and ElevateGrad has changed how I think about building.
-
-I used to measure progress mostly by what I could ship. Now I also think about what I can support, what I can improve, and whether I am giving the right problem enough attention.
-
-Pausing ElevateGrad was one of the clearest examples of that shift. It was a hard decision precisely because the idea mattered to me.
-
-I still love writing code. But code is only one part of turning an idea into something useful. The harder part is often having the discipline to choose a direction—and the honesty to pause when I cannot do an idea justice yet.
+There is a temptation to see a paused idea as a failed project. I think of ElevateGrad as a reminder that the next thing I build should have a manageable purpose, and that maintaining it is part of the decision to start.

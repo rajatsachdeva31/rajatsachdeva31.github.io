@@ -24,18 +24,18 @@ const featuredProducts = [
     imageWidth: 1200, imageHeight: 630,
   },
   {
-    title: "NeatSave",
-    status: "Live",
-    description: "A fast, multilingual web tool for saving supported public media you have permission to download.",
-    technologies: ["Next.js", "TypeScript", "Cloudflare"],
-    imageWidth: 1200, imageHeight: 630,
-  },
-  {
     title: "Solovio",
     status: "Pre-launch",
     description: "Instagram conversation automation designed to help creators connect with their audiences.",
     technologies: ["Next.js", "NestJS", "Automation"],
     imageWidth: 1200, imageHeight: 675,
+  },
+  {
+    title: "NeatSave",
+    status: "Live",
+    description: "A fast, multilingual web tool for saving supported public media you have permission to download.",
+    technologies: ["Next.js", "TypeScript", "Cloudflare"],
+    imageWidth: 1200, imageHeight: 630,
   },
 ] as const;
 
@@ -96,13 +96,11 @@ export default async function Page() {
             const project = DATA.projects.find((item) => item.title === featured.title)!;
             return (
               <article key={project.title} className="overflow-hidden rounded-xl border bg-card text-card-foreground transition-colors hover:border-muted-foreground/50">
-                <div className="grid gap-0 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-                  <div className="flex items-center justify-center overflow-hidden border-b bg-muted/50 sm:border-b-0 sm:border-r">
-                    <Link href={project.href} className="block w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring" aria-label={`Visit ${project.title}`}>
-                      <Image src={project.image} alt={`${project.title} brand banner`} width={featured.imageWidth} height={featured.imageHeight} className="aspect-[5/3] w-full object-contain sm:h-full" />
-                    </Link>
-                  </div>
-                  <div className="flex min-w-0 flex-col gap-3 p-4">
+                <div className="grid items-center gap-3 p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] sm:gap-4 sm:p-4">
+                  <Link href={project.href} className="block overflow-hidden rounded-lg border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Visit ${project.title}`}>
+                    <Image src={project.image} alt={`${project.title} brand banner`} width={featured.imageWidth} height={featured.imageHeight} className="block h-auto w-full" />
+                  </Link>
+                  <div className="flex min-w-0 flex-col gap-2 px-1 pb-1 sm:px-0 sm:pb-0">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h3 className="text-lg font-semibold tracking-tight">{project.title}</h3>
                       <Badge variant={featured.status === "Pre-launch" ? "outline" : "secondary"}>{featured.status}</Badge>
@@ -121,7 +119,7 @@ export default async function Page() {
           })}
         </div>
         <details className="group rounded-xl border">
-          <summary className={disclosure}>Other work <span className="flex items-center gap-2 text-muted-foreground">{olderProjects.length} projects <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden="true" /></span></summary>
+          <summary className={disclosure}>Other work <span className="flex items-center gap-2 text-muted-foreground">{olderProjects.length} projects <ChevronDown className="size-4 transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" /></span></summary>
           <div className="grid grid-cols-1 gap-3 border-t p-4 sm:grid-cols-2">
             {olderProjects.map((project) => (
               <ProjectCard key={project.title} href={project.href} title={project.title} description={project.description} dates={project.dates} tags={project.technologies} image={project.image} links={project.links} />
@@ -148,11 +146,11 @@ export default async function Page() {
             </li>
           ))}
         </ul>
-        <details className="rounded-lg border">
-          <summary className={disclosure}>More selected articles <ChevronDown className="size-4 text-muted-foreground" aria-hidden="true" /></summary>
+        <details className="group rounded-lg border">
+          <summary className={disclosure}>More selected articles <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" /></summary>
           <ul className="space-y-1 border-t px-4 py-2">
             <li><Link className={textLink} href="/blog/why-i-built-coprep-ai">Why I Built CoPrep AI</Link></li>
-            <li><Link className={textLink} href="/blog/what-500-applications-taught-me-about-the-canadian-job-market">What 500+ Applications Taught Me About the Canadian Job Market</Link></li>
+            <li><Link className={textLink} href="/blog/my-job-search-journey-in-canada">My Job Search in Canada: 500+ Applications and Two Offers</Link></li>
             <li><Link className={textLink} href="/blog/the-hardest-part-of-building-multiple-products-isnt-writing-code">The Hardest Part of Building Multiple Products Isn’t Writing Code</Link></li>
           </ul>
         </details>
@@ -170,8 +168,8 @@ export default async function Page() {
           <div className="flex flex-wrap gap-2">
             {expertise.map((area) => <Badge key={area} variant="secondary" className="font-normal">{area}</Badge>)}
           </div>
-          <details className="rounded-lg border">
-            <summary className={disclosure}>Full technical toolkit <ChevronDown className="size-4 text-muted-foreground" aria-hidden="true" /></summary>
+          <details className="group rounded-lg border">
+            <summary className={disclosure}>Full technical toolkit <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" /></summary>
             <div className="flex flex-wrap gap-1.5 border-t p-4">
               {DATA.skills.map((skill) => <Badge key={skill} variant="outline" className="font-normal">{skill}</Badge>)}
             </div>
@@ -192,8 +190,8 @@ export default async function Page() {
             </li>
           ))}
         </ul>
-        <details id="hackathons" className="rounded-xl border">
-          <summary className={disclosure}>Hackathon details <ChevronDown className="size-4 text-muted-foreground" aria-hidden="true" /></summary>
+        <details id="hackathons" className="group rounded-xl border">
+          <summary className={disclosure}>Hackathon details <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" /></summary>
           <div className="border-t p-4">
             <ul className="ml-4 divide-y divide-dashed border-l">
               {DATA.hackathons.map((project) => (
@@ -202,8 +200,8 @@ export default async function Page() {
             </ul>
           </div>
         </details>
-        <details id="education" className="rounded-xl border">
-          <summary className={disclosure}>Education <ChevronDown className="size-4 text-muted-foreground" aria-hidden="true" /></summary>
+        <details id="education" className="group rounded-xl border">
+          <summary className={disclosure}>Education <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" /></summary>
           <div className="space-y-3 border-t p-4">
             {DATA.education.map((education) => <ResumeCard key={education.school} href={education.href} logoUrl={education.logoUrl} altText={education.school} title={education.school} subtitle={education.degree} period={`${education.start} - ${education.end}`} />)}
           </div>
