@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+<title id="title">A decision-routing architecture</title>
+<desc id="desc">The input goes through application rules. A matching rule uses a configured reply, while ambiguity goes to a bounded classifier. An optional language model drafts a reply. The application checks policy and permissions, then sends or routes to human review.</desc>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker></defs>
+<rect width="960" height="420" rx="20" fill="#f8fafc"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#0f172a">
+<text x="30" y="38" font-size="22" font-weight="700">Decision routing in an AI application</text>
+<text x="30" y="62" font-size="14" fill="#475569">Illustrative workflow, not Solovio's production architecture</text>
+<g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arr)">
+<path d="M172 132 H208"/><path d="M400 132 H438"/><path d="M400 132 H420 V242 H438"/><path d="M646 132 H683 V180 H711"/><path d="M646 242 H678 V180 H711"/><path d="M812 222 V265 H736 V289"/><path d="M812 222 V265 H890 V289"/>
+</g>
+<g fill="#fff" stroke="#cbd5e1" stroke-width="2">
+<rect x="30" y="98" width="142" height="68" rx="10"/>
+<rect x="208" y="98" width="192" height="68" rx="10"/>
+<rect x="438" y="98" width="208" height="68" rx="10"/>
+<rect x="438" y="208" width="208" height="68" rx="10"/>
+<rect x="711" y="139" width="202" height="83" rx="10" fill="#e2e8f0"/>
+<rect x="665" y="289" width="142" height="82" rx="10" fill="#dcfce7" stroke="#86efac"/>
+<rect x="819" y="289" width="112" height="82" rx="10" fill="#fef3c7" stroke="#fcd34d"/>
+</g>
+<g text-anchor="middle" font-size="16" font-weight="700">
+<text x="101" y="127">Incoming</text><text x="101" y="147">message</text>
+<text x="304" y="127">Application rules</text><text x="304" y="148" font-weight="400" font-size="14">Known keyword?</text>
+<text x="542" y="127">Configured reply</text><text x="542" y="148" font-weight="400" font-size="14">No new text required</text>
+<text x="542" y="237">Bounded classifier</text><text x="542" y="258" font-weight="400" font-size="13">Optional LLM drafts text</text>
+<text x="812" y="169">Policy checks</text><text x="812" y="190" font-weight="400" font-size="14">Permissions, opt-outs,</text><text x="812" y="208" font-weight="400" font-size="14">and confidence</text>
+<text x="736" y="322">Send</text><text x="736" y="343" font-weight="400" font-size="13">If permitted</text>
+<text x="875" y="322">Review</text><text x="875" y="343" font-weight="400" font-size="13">If uncertain</text>
+</g><text x="408" y="187" font-size="12" text-anchor="end" fill="#475569">Ambiguous</text>
+</g></svg>

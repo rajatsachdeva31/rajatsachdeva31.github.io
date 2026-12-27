@@ -1,305 +1,59 @@
 ---
 title: "Why I Built CoPrep AI: An Interview Assistant for Job Seekers"
 publishedAt: "2026-06-18"
-summary: "A personal story behind CoPrep AI — why I built it, what problem it solves, and how it helps job seekers prepare for interviews with more confidence."
+updatedAt: "2026-12-27"
+summary: "The job-search experience behind CoPrep AI, the product decisions it led to, and what I learned building interview preparation software."
+related:
+  - my-job-search-journey-in-canada
+  - how-to-use-an-ai-interview-copilot-without-sounding-robotic
+  - how-i-build-and-grow-saas-products-while-working-full-time
+image: "/why-i-built-coprep-ai/banner.png"
 ---
 
-Job searching is hard.
+[CoPrep AI](https://www.coprep.ai) grew out of my own job search in Canada. I was applying to hundreds of positions, tailoring my resume and practicing technical questions. Even when I understood the material, explaining it under pressure could be difficult.
 
-Not just because there are hundreds of applicants for every role. Not just because resumes get rejected without feedback. And not just because interviews are stressful.
+I wanted a product that gave candidates a way to practice interviewing and see where their answers needed work. Building that product taught me that designing an AI response is only a small part of building a useful interview experience.
 
-It is hard because the whole process can make you question yourself.
+![CoPrep AI](/why-i-built-coprep-ai/banner.png)
 
-When I was applying for jobs, especially in Canada, I experienced that feeling many times. I sent hundreds of applications, updated my resume again and again, prepared for interviews, practiced answers, researched companies, and still faced rejection after rejection.
+## The problem I experienced during my job search
 
-Some days, it felt like I was doing everything right but still not getting results.
+I moved from India to Canada in 2023 for my graduate studies at Humber Polytechnic. In my final semester I started applying seriously for developer roles. I eventually joined Ellwood Technology as an IT consultant, but the process was far from straightforward.
 
-That experience stayed with me.
+I have written separately about [my Canadian job search](https://rajatsachdeva.me/blog/my-job-search-journey-in-canada) and the 500-plus applications behind it. The experience stayed with me because preparing for questions on paper and explaining your projects to another person are different skills.
 
-And eventually, it became one of the reasons I started building [**CoPrep AI**](https://www.coprep.ai).
+Sometimes I would get a question that I knew how to answer and still struggle to choose a relevant example. Other times I went into too much technical detail before explaining why the work mattered.
 
-![Coprep AI](/why-i-built-coprep-ai/banner.png)
+## Why I separated practice from interview assistance
 
----
+I wanted candidates to be able to speak through a realistic interview scenario rather than only read a question bank. A mock interviewer can ask a question, listen to an answer and make it easier to review the areas that need more attention.
 
-## The Problem I Kept Seeing
+CoPrep's [mock interview feature](https://www.coprep.ai/features/ai-mock-interview) allows a candidate to configure a role and round, speak with an AI interviewer and generate feedback after the session. Reviewing what you said is part of learning to communicate it better.
 
-During my own job search, I realized that most job seekers do not fail because they are not capable.
+There is also a separate interview assistant with live transcription and answer guidance. It is intended for situations where the interviewer permits outside assistance; in interviews and assessments where AI is prohibited, candidates should prepare beforehand and answer independently. Neither feature validates a person's qualifications or guarantees a job offer.
 
-A lot of them fail because they are not prepared for the exact moment when preparation matters the most: the interview.
+## Designing answers around the candidate's experience
 
-You can have a good resume.  
-You can have strong technical skills.  
-You can even know the answer in your head.
+A common problem with generated advice is that it sounds plausible without knowing what someone actually did. An impressive technical phrase is especially unhelpful if the candidate cannot explain it in the next question.
 
-But when the interviewer asks a question, everything feels different.
+The interview assistant accepts context such as a resume, target role and session notes. That allows suggestions to start with information the candidate chooses to provide. The candidate still needs to verify the output and leave out anything inaccurate.
 
-You have to think quickly.  
-You have to explain clearly.  
-You have to sound confident without sounding robotic.  
-You have to structure your answer while also paying attention to the conversation.
+Take a typical behavioral question: "Tell me about a time you handled a difficult project." A useful practice response should explain the actual situation, the candidate's responsibility, the decision they made and the outcome. A generic paragraph about leadership does very little to demonstrate any of that.
 
-That pressure is real.
+This is also why I like the [answer practice approach I described here](https://rajatsachdeva.me/blog/how-to-use-an-ai-interview-copilot-without-sounding-robotic): get the structure right, then test whether you can explain the story yourself.
 
-And it is even harder for people who are:
+## The engineering work behind a useful experience
 
-- New to a country
-- Switching careers
-- Applying after a layoff
-- Returning to the job market
-- Nervous during interviews
-- Strong technically but not great at communication
-- Preparing alone without guidance
+As a developer, I enjoy building the part where a model takes an input and generates an answer. The bigger product includes everything around it: audio permissions, keeping the conversation connected, structuring context, showing responses, handling failures and making practice feedback understandable.
 
-I saw this problem in myself. I saw it in friends. I saw it in other job seekers around me.
+CoPrep's stack includes Next.js, NestJS, PostgreSQL and cloud services, alongside speech-to-text and language models. These are choices that support the experience; a long stack list by itself says little about whether the product works for a candidate.
 
-That is when I started thinking:
+For example, an interview question may be misheard or contain details that are absent from a resume. A model response can look fluent even when it is based on the wrong context. That means testing has to include the experience from the input all the way to the result a user sees.
 
-> What if interview preparation could feel less lonely?
+## What I learned as a founder
 
----
+After the first version, I had to think about questions I hadn't faced when building a side project for myself. Can someone set up a session without needing help? What should happen when a request fails? How can I communicate what a feature does without encouraging someone to rely on it in a way they shouldn't?
 
-## Why Traditional Interview Prep Was Not Enough
+This has shaped the way I think about [building products while working full-time](https://rajatsachdeva.me/blog/how-i-build-and-grow-saas-products-while-working-full-time). Product development, reliability and explaining the product to the right people all deserve attention.
 
-There are already so many resources online.
-
-You can find interview questions on Google.  
-You can watch YouTube videos.  
-You can read LinkedIn posts.  
-You can practice with ChatGPT.  
-You can prepare notes before the interview.
-
-All of these help.
-
-But I felt something was missing.
-
-Most preparation tools help you **before** the interview.
-
-They help you learn. They help you practice. They help you understand common questions.
-
-But during the actual interview, you are still on your own.
-
-And that is usually the moment when people need support the most.
-
-I wanted to build something that could help job seekers not just prepare better, but also feel more confident during online interviews.
-
-That idea slowly became **CoPrep AI**.
-
----
-
-## What Is CoPrep AI?
-
-**CoPrep AI** is an AI-powered interview preparation platform designed to help job seekers perform better in interviews.
-
-The main feature is the **Interview Co-Pilot**, which helps during online interviews by listening to the conversation and generating helpful, structured suggestions in real time.
-
-It is built for people who want support during interviews, but still want to stay in control of their own answers.
-
-The goal is not to replace your effort.
-
-The goal is to support you when your mind goes blank, when you need structure, or when you want to answer more clearly.
-
----
-
-## How CoPrep AI Helps During Interviews
-
-One of the hardest parts of interviews is organizing your thoughts quickly.
-
-Sometimes you know the topic, but you do not know how to start.
-
-Sometimes the interviewer asks a behavioral question and you need to frame your experience properly.
-
-Sometimes you get a technical question and you need a simple explanation before going deeper.
-
-CoPrep AI helps by giving you direction in those moments.
-
-For example, it can help with:
-
-- Structuring answers to behavioral questions
-- Explaining technical concepts more clearly
-- Suggesting points you may want to mention
-- Helping you stay focused on the question
-- Reducing panic when you do not know how to begin
-- Turning rough thoughts into a more polished response
-
-It is like having a preparation companion beside you, especially during online interviews where everything happens quickly.
-
----
-
-## The Idea Behind Interview Co-Pilot
-
-The idea behind Interview Co-Pilot is simple:
-
-> Interviews should test your ability, not your ability to stay calm under pressure.
-
-Of course, communication matters. Confidence matters. Preparation matters.
-
-But many good candidates struggle because they cannot instantly organize their thoughts under stress.
-
-I wanted CoPrep AI to help with that gap.
-
-It listens to the interview conversation and provides real-time assistance, so the candidate can respond with more clarity.
-
-For example, if the interviewer asks:
-
-> “Tell me about a time you handled a difficult project.”
-
-CoPrep AI can help suggest a structure like:
-
-- Start with the situation
-- Explain the challenge
-- Mention your role
-- Describe the action you took
-- End with the result
-
-That kind of structure can make a huge difference.
-
-Not because the candidate does not know their own story, but because the pressure of the interview can make it hard to present that story well.
-
----
-
-## It Started from a Real Pain Point
-
-CoPrep AI was not just a random SaaS idea for me.
-
-It came from a real problem I personally understood.
-
-I know what it feels like to apply to hundreds of jobs.  
-I know what it feels like to prepare for interviews while dealing with uncertainty.  
-I know what it feels like to wonder if you are good enough.  
-I know what it feels like to get rejected and still keep going.
-
-That is why I wanted to build something practical.
-
-Not another generic tool.  
-Not another long list of interview questions.  
-Not another platform that only gives advice.
-
-I wanted to build something that could actually help in the moments that matter.
-
----
-
-## Building CoPrep AI as a Founder
-
-Building CoPrep AI has been a learning journey of its own.
-
-It has pushed me to think not only like a developer, but also like a founder.
-
-I had to think about:
-
-- What job seekers actually struggle with
-- How interviews work in real life
-- How to make AI responses useful and not overwhelming
-- How to create a smooth user experience
-- How to make the product reliable during high-pressure situations
-- How to explain the product clearly to people who need it
-
-As a developer, it is easy to focus only on features.
-
-But as a founder, I had to ask a deeper question:
-
-> Is this actually helping someone?
-
-That question keeps shaping the product.
-
----
-
-## More Than Just an AI Tool
-
-To me, CoPrep AI is not just an AI interview assistant.
-
-It is a product built around confidence.
-
-Because confidence is often the missing piece in interviews.
-
-Many candidates already have the skills.  
-They already have the experience.  
-They already have the potential.
-
-But they struggle to communicate it clearly.
-
-CoPrep AI helps job seekers bridge that gap.
-
-It gives them support, structure, and direction so they can present themselves better.
-
-And sometimes, that is all someone needs to turn an interview into an opportunity.
-
----
-
-## Who CoPrep AI Is For
-
-CoPrep AI is especially useful for:
-
-- Students preparing for internships
-- New graduates entering the job market
-- Immigrants applying in a new country
-- Developers preparing for technical interviews
-- Professionals returning after a career break
-- Candidates who get nervous during interviews
-- People who want to practice and improve their answers
-- Job seekers who feel stuck after multiple rejections
-
-If you are someone who knows you can do the job, but struggles to communicate that confidently in interviews, CoPrep AI is built for you.
-
----
-
-## What I Have Learned So Far
-
-Building CoPrep AI has taught me a lot.
-
-One of the biggest lessons is that AI products should not just be impressive. They should be useful.
-
-A product can have advanced technology, but if it does not solve a real problem, people will not care.
-
-The best feedback I get is not when someone says, “This is cool.”
-
-The best feedback is when someone says:
-
-> “This helped me feel more confident.”
-
-That is the kind of impact I want CoPrep AI to have.
-
----
-
-## The Bigger Vision
-
-My goal with CoPrep AI is to make interview preparation more accessible, practical, and supportive.
-
-Not everyone can afford expensive coaching.  
-Not everyone has a mentor available.  
-Not everyone has friends who can run mock interviews with them.  
-Not everyone knows how to answer interview questions properly.
-
-AI can help close that gap.
-
-I believe interview preparation should not be limited to people who already know the system.
-
-It should be available to anyone who is willing to learn, improve, and show up.
-
-That is the bigger vision behind CoPrep AI.
-
----
-
-## Final Thoughts
-
-When I look back at my own job search journey, I realize how much of it was about persistence.
-
-But persistence alone is not enough.
-
-You also need the right strategy, the right preparation, and sometimes, the right support at the right moment.
-
-That is what I am trying to build with **CoPrep AI**.
-
-A tool that helps job seekers prepare better, answer better, and feel less alone in the process.
-
-Because sometimes, the difference between rejection and opportunity is not ability.
-
-Sometimes, it is confidence.
-
-And if CoPrep AI can help someone walk into an interview with even a little more confidence, then building it is worth it.
-
----
-
-If you are preparing for interviews or currently searching for a job, you can try CoPrep AI here:
-
-👉 [CoPrep AI](https://www.coprep.ai)
+The reason I keep working on CoPrep is the same one that led me to start. I wanted interview preparation to be more accessible to people who are practicing alone, and I want the software to help them get better at explaining what they know.

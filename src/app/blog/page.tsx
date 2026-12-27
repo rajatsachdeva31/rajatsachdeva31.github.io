@@ -20,7 +20,6 @@ const categories: Record<string, string> = {
   "my-job-search-journey-in-canada": "Career",
   "the-future-of-ai-apps-wont-be-one-model-doing-everything": "Engineering",
   "the-hardest-part-of-building-multiple-products-isnt-writing-code": "Building SaaS",
-  "what-500-applications-taught-me-about-the-canadian-job-market": "Career",
   "why-i-built-coprep-ai": "Building SaaS",
 };
 

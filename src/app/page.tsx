@@ -152,7 +152,7 @@ export default async function Page() {
           <summary className={disclosure}>More selected articles <ChevronDown className="size-4 text-muted-foreground" aria-hidden="true" /></summary>
           <ul className="space-y-1 border-t px-4 py-2">
             <li><Link className={textLink} href="/blog/why-i-built-coprep-ai">Why I Built CoPrep AI</Link></li>
-            <li><Link className={textLink} href="/blog/what-500-applications-taught-me-about-the-canadian-job-market">What 500+ Applications Taught Me About the Canadian Job Market</Link></li>
+            <li><Link className={textLink} href="/blog/my-job-search-journey-in-canada">My Job Search in Canada: 500+ Applications and Two Offers</Link></li>
             <li><Link className={textLink} href="/blog/the-hardest-part-of-building-multiple-products-isnt-writing-code">The Hardest Part of Building Multiple Products Isn’t Writing Code</Link></li>
           </ul>
         </details>
