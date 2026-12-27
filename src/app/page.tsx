@@ -25,7 +25,7 @@ const featuredProducts = [
   },
   {
     title: "Solovio",
-    status: "Pre-launch",
+    status: "Live",
     description: "Instagram conversation automation designed to help creators connect with their audiences.",
     technologies: ["Next.js", "NestJS", "Automation"],
     imageWidth: 1200, imageHeight: 675,
@@ -103,7 +103,7 @@ export default async function Page() {
                   <div className="flex min-w-0 flex-col gap-2 px-1 pb-1 sm:px-0 sm:pb-0">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h3 className="text-lg font-semibold tracking-tight">{project.title}</h3>
-                      <Badge variant={featured.status === "Pre-launch" ? "outline" : "secondary"}>{featured.status}</Badge>
+                      <Badge variant="secondary">{featured.status}</Badge>
                     </div>
                     <p className="text-sm leading-relaxed text-muted-foreground">{featured.description}</p>
                     <div className="flex flex-wrap gap-1.5">
